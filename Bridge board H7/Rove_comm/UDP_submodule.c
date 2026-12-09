@@ -182,6 +182,12 @@ void submodule_receive_callback(void *arg, struct udp_pcb *upcb, struct pbuf *p,
 	if(hdr.Data_ID<6){
 	switch(hdr.Data_ID){
 	case 1:{
+		const ip4_addr_t *ip4 = ip_2_ip4(addr);
+
+		payload.from_uint8[0] = ip4_addr1(ip4);
+		payload.from_uint8[1] = ip4_addr2(ip4);
+		payload.from_uint8[2] = ip4_addr3(ip4);
+		payload.from_uint8[3] = ip4_addr4(ip4);
 		RC_CAN_send(submodule->CAN_ID, 1,0,0, payload);
 		break;}
 	case 3:{
@@ -284,6 +290,30 @@ void submodule_Send_subscriber(uint8_t CAN_ID, uint16_t data_id, uint16_t data_l
 		}}
 		pbuf_free(p);
 		UNLOCK_TCPIP_CORE();
+}
+
+void pingRespond(uint8_t IP1, uint8_t IP2, uint8_t IP3, uint8_t IP4, uint8_t CAN_ID)
+{
+    uint8_t slot = FindSubmoduleSlot(CAN_ID);
+
+    RC_header_t hdr = {0};
+    hdr.version   = 0x19;
+    hdr.Data_ID   = htons(2);
+    hdr.Count     = htons(0);
+    hdr.Data_type = 0;
+
+    ip4_addr_t ipaddr_send;
+    IP4_ADDR(&ipaddr_send, IP1, IP2, IP3, IP4);
+
+    LOCK_TCPIP_CORE();
+    struct pbuf *p = pbuf_alloc(PBUF_TRANSPORT, (uint16_t)sizeof(RC_header_t), PBUF_RAM);
+    if (p != NULL)
+    {
+        memcpy(p->payload, &hdr, sizeof(RC_header_t));
+        udp_sendto_if( UDP_Submodules[slot].upcb, p, &ipaddr_send, RC_Port, &UDP_submodule_netifs[slot]);
+        pbuf_free(p);
+    }
+    UNLOCK_TCPIP_CORE();
 }
 
 

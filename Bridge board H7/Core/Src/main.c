@@ -61,6 +61,8 @@ const osThreadAttr_t defaultTask_attributes = {
 };
 /* USER CODE BEGIN PV */
 volatile uint32_t debug_cmd7_count = 0;
+volatile OsQueItemCAN item_debug;
+osMessageQueueId_t udpTxQueueHandle;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -145,6 +147,7 @@ int main(void)
 
   /* USER CODE BEGIN RTOS_QUEUES */
   /* add queues, ... */
+  udpTxQueueHandle =osMessageQueueNew(32, sizeof(OsQueItemCAN),NULL);
   /* USER CODE END RTOS_QUEUES */
 
   /* Create the thread(s) */
@@ -408,10 +411,15 @@ void StartDefaultTask(void *argument)
   udpServer_init();
   udpSubmodule_init(2,192,168,2,110);
   udpSubmodule_init(3,192,168,2,120);
+
+  OsQueItemCAN item;
   /* Infinite loop */
   for(;;)
   {
-    osDelay(1);
+    if(osMessageQueueGet(udpTxQueueHandle, &item, NULL, osWaitForever)==osOK){
+    	item_debug =item;
+    	pingRespond(item.payload.from_uint8[0],item.payload.from_uint8[1],item.payload.from_uint8[2],item.payload.from_uint8[3], item.header.header.src);
+    }
   }
   /* USER CODE END 5 */
 }

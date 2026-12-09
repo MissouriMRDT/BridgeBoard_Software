@@ -66,7 +66,7 @@ Rove_comm/UDP_submodule.o: ../Rove_comm/UDP_submodule.c \
  ../Middlewares/Third_Party/LwIP/src/include/lwip/ip6.h \
  ../Middlewares/Third_Party/LwIP/src/include/lwip/prot/ip.h \
  ../Middlewares/Third_Party/LwIP/src/include/lwip/prot/udp.h \
- ../Rove_comm/UDP_server.h ../Rove_comm/CAN_server.h \
+ ../Rove_comm/CAN_server.h ../Rove_comm/UDP_server.h \
  ../Middlewares/Third_Party/LwIP/src/include/lwip/etharp.h \
  ../Middlewares/Third_Party/LwIP/src/include/lwip/prot/ethernet.h \
  ../Middlewares/Third_Party/LwIP/src/include/lwip/prot/ieee.h \
@@ -144,8 +144,8 @@ Rove_comm/UDP_submodule.o: ../Rove_comm/UDP_submodule.c \
 ../Middlewares/Third_Party/LwIP/src/include/lwip/ip6.h:
 ../Middlewares/Third_Party/LwIP/src/include/lwip/prot/ip.h:
 ../Middlewares/Third_Party/LwIP/src/include/lwip/prot/udp.h:
-../Rove_comm/UDP_server.h:
 ../Rove_comm/CAN_server.h:
+../Rove_comm/UDP_server.h:
 ../Middlewares/Third_Party/LwIP/src/include/lwip/etharp.h:
 ../Middlewares/Third_Party/LwIP/src/include/lwip/prot/ethernet.h:
 ../Middlewares/Third_Party/LwIP/src/include/lwip/prot/ieee.h:

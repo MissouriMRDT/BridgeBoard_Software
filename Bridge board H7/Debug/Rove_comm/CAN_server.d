@@ -66,7 +66,8 @@ Rove_comm/CAN_server.o: ../Rove_comm/CAN_server.c \
  ../Middlewares/Third_Party/LwIP/src/include/lwip/prot/ip4.h \
  ../Middlewares/Third_Party/LwIP/src/include/lwip/ip6.h \
  ../Middlewares/Third_Party/LwIP/src/include/lwip/prot/ip.h \
- ../Middlewares/Third_Party/LwIP/src/include/lwip/prot/udp.h
+ ../Middlewares/Third_Party/LwIP/src/include/lwip/prot/udp.h \
+ ../Rove_comm/UDP_submodule.h ../Drivers/CMSIS/RTOS2/Include/cmsis_os2.h
 ../Rove_comm/CAN_server.h:
 ../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal.h:
 ../Core/Inc/stm32h7xx_hal_conf.h:
@@ -136,3 +137,5 @@ Rove_comm/CAN_server.o: ../Rove_comm/CAN_server.c \
 ../Middlewares/Third_Party/LwIP/src/include/lwip/ip6.h:
 ../Middlewares/Third_Party/LwIP/src/include/lwip/prot/ip.h:
 ../Middlewares/Third_Party/LwIP/src/include/lwip/prot/udp.h:
+../Rove_comm/UDP_submodule.h:
+../Drivers/CMSIS/RTOS2/Include/cmsis_os2.h:

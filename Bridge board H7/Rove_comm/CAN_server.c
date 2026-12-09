@@ -1,6 +1,12 @@
 #include "CAN_server.h"
 #include "UDP_server.h"
 #include "main.h"
+#include "UDP_submodule.h"
+
+#include <string.h>
+#include "cmsis_os2.h"
+
+extern osMessageQueueId_t udpTxQueueHandle;
 
 FDCAN_HandleTypeDef *hfdcan;
 uint8_t CAN_ID;
@@ -73,16 +79,18 @@ void RC_CAN_send(uint8_t dest, uint16_t data_ID, uint8_t length, uint8_t data_Ty
 
 void RC_CAN_Receive(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs){
 	FDCAN_RxHeaderTypeDef rx_header;
-	uint8_t data[8];// temp add payload union here
+	uint8_t data[64];// temp add payload union here
 
 	if(HAL_FDCAN_GetRxMessage(hfdcan, FDCAN_RX_FIFO0, &rx_header, data) ==HAL_OK){
 		CAN_ID_h rx_ID;
 		rx_ID.raw=rx_header.Identifier;
-		if(rx_ID.header.data_ID ==8){
-			RC_write_blank(8);
+		OsQueItemCAN item ={0};
+		item.header =rx_ID;
+		memcpy(item.payload.from_uint8, data, sizeof(item.payload.from_uint8));
+		osMessageQueuePut(udpTxQueueHandle, &item, 0U,0U);
 		}
 
 
 	}
 
-}
+

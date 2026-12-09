@@ -2,7 +2,8 @@
 ../Rove_comm/UDP_submodule.c:47:14:multi_ip_tcpip_input	40	static
 ../Rove_comm/UDP_submodule.c:76:9:FindSubmoduleSlot	24	static
 ../Rove_comm/UDP_submodule.c:86:6:udpSubmodule_init	72	static
-../Rove_comm/UDP_submodule.c:134:6:submodule_receive_callback	128	static
-../Rove_comm/UDP_submodule.c:202:6:submodule_add_subscriber	24	static
-../Rove_comm/UDP_submodule.c:221:6:submodule_remove_subscriber	24	static
-../Rove_comm/UDP_submodule.c:232:6:submodule_Send_subscriber	128	dynamic
+../Rove_comm/UDP_submodule.c:134:6:submodule_receive_callback	136	static
+../Rove_comm/UDP_submodule.c:208:6:submodule_add_subscriber	24	static
+../Rove_comm/UDP_submodule.c:227:6:submodule_remove_subscriber	24	static
+../Rove_comm/UDP_submodule.c:238:6:submodule_Send_subscriber	128	dynamic
+../Rove_comm/UDP_submodule.c:295:6:pingRespond	56	static
