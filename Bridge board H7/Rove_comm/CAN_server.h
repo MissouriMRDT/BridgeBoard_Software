@@ -6,7 +6,7 @@
 #include "stm32h7xx_hal.h"
 #include "stm32h7xx_nucleo.h"
 
-#define CAN_maxpayload 8
+#define CAN_maxpayload 64
 
 typedef union{
 	uint32_t raw;

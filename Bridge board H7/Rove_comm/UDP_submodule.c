@@ -179,6 +179,7 @@ void submodule_receive_callback(void *arg, struct udp_pcb *upcb, struct pbuf *p,
 
 	pbuf_free(p); //clears buff for new messages
 //	CAN_payload_h CAN_payload ={.from_uint16={1000,2000,3000,40000}};
+	if(hdr.Data_ID<6){
 	switch(hdr.Data_ID){
 	case 1:{
 		RC_CAN_send(submodule->CAN_ID, 1,0,0, payload);
@@ -189,7 +190,9 @@ void submodule_receive_callback(void *arg, struct udp_pcb *upcb, struct pbuf *p,
 	case 4:{
 		submodule_remove_subscriber(addr, submodule);
 		break;}
-
+	}}
+	else{
+		RC_CAN_send(submodule->CAN_ID, hdr.Data_ID,hdr.Count,hdr.Data_type, payload);
 	}
 
 

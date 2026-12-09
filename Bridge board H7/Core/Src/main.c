@@ -263,7 +263,7 @@ static void MX_FDCAN1_Init(void)
 
   /* USER CODE END FDCAN1_Init 1 */
   hfdcan1.Instance = FDCAN1;
-  hfdcan1.Init.FrameFormat = FDCAN_FRAME_CLASSIC;
+  hfdcan1.Init.FrameFormat = FDCAN_FRAME_FD_NO_BRS;
   hfdcan1.Init.Mode = FDCAN_MODE_NORMAL;
   hfdcan1.Init.AutoRetransmission = DISABLE;
   hfdcan1.Init.TransmitPause = DISABLE;
@@ -280,28 +280,32 @@ static void MX_FDCAN1_Init(void)
   hfdcan1.Init.StdFiltersNbr = 0;
   hfdcan1.Init.ExtFiltersNbr = 0;
   hfdcan1.Init.RxFifo0ElmtsNbr = 0;
-  hfdcan1.Init.RxFifo0ElmtSize = FDCAN_DATA_BYTES_8;
+  hfdcan1.Init.RxFifo0ElmtSize = FDCAN_DATA_BYTES_64;
   hfdcan1.Init.RxFifo1ElmtsNbr = 0;
-  hfdcan1.Init.RxFifo1ElmtSize = FDCAN_DATA_BYTES_8;
+  hfdcan1.Init.RxFifo1ElmtSize = FDCAN_DATA_BYTES_64;
   hfdcan1.Init.RxBuffersNbr = 0;
-  hfdcan1.Init.RxBufferSize = FDCAN_DATA_BYTES_8;
+  hfdcan1.Init.RxBufferSize = FDCAN_DATA_BYTES_64;
   hfdcan1.Init.TxEventsNbr = 0;
   hfdcan1.Init.TxBuffersNbr = 0;
   hfdcan1.Init.TxFifoQueueElmtsNbr = 0;
   hfdcan1.Init.TxFifoQueueMode = FDCAN_TX_FIFO_OPERATION;
-  hfdcan1.Init.TxElmtSize = FDCAN_DATA_BYTES_8;
+  hfdcan1.Init.TxElmtSize = FDCAN_DATA_BYTES_64;
   if (HAL_FDCAN_Init(&hfdcan1) != HAL_OK)
   {
     Error_Handler();
   }
   /* USER CODE BEGIN FDCAN1_Init 2 */
   HAL_FDCAN_DeInit(&hfdcan1);
+//  hfdcan1.Init.ExtFiltersNbr       = 1;
+//    hfdcan1.Init.RxFifo0ElmtsNbr     = 8;
+//    hfdcan1.Init.RxFifo0ElmtSize     = FDCAN_DATA_BYTES_8;
+//    hfdcan1.Init.TxFifoQueueElmtsNbr = 8;
+//    hfdcan1.Init.TxFifoQueueMode     = FDCAN_TX_FIFO_OPERATION;
+//    hfdcan1.Init.TxElmtSize          = FDCAN_DATA_BYTES_8;
+
   hfdcan1.Init.ExtFiltersNbr       = 1;
     hfdcan1.Init.RxFifo0ElmtsNbr     = 8;
-    hfdcan1.Init.RxFifo0ElmtSize     = FDCAN_DATA_BYTES_8;
     hfdcan1.Init.TxFifoQueueElmtsNbr = 8;
-    hfdcan1.Init.TxFifoQueueMode     = FDCAN_TX_FIFO_OPERATION;
-    hfdcan1.Init.TxElmtSize          = FDCAN_DATA_BYTES_8;
     if (HAL_FDCAN_Init(&hfdcan1) != HAL_OK)
     {
       Error_Handler();
@@ -403,6 +407,7 @@ void StartDefaultTask(void *argument)
   /* USER CODE BEGIN 5 */
   udpServer_init();
   udpSubmodule_init(2,192,168,2,110);
+  udpSubmodule_init(3,192,168,2,120);
   /* Infinite loop */
   for(;;)
   {
