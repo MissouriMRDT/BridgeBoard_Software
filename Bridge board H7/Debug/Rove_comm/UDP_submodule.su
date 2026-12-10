@@ -5,5 +5,5 @@
 ../Rove_comm/UDP_submodule.c:134:6:submodule_receive_callback	136	static
 ../Rove_comm/UDP_submodule.c:208:6:submodule_add_subscriber	24	static
 ../Rove_comm/UDP_submodule.c:227:6:submodule_remove_subscriber	24	static
-../Rove_comm/UDP_submodule.c:238:6:submodule_Send_subscriber	128	dynamic
-../Rove_comm/UDP_submodule.c:295:6:pingRespond	56	static
+../Rove_comm/UDP_submodule.c:238:6:submodule_Send_subscriber	136	dynamic
+../Rove_comm/UDP_submodule.c:297:6:pingRespond	56	static

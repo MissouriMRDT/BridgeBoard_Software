@@ -417,8 +417,15 @@ void StartDefaultTask(void *argument)
   for(;;)
   {
     if(osMessageQueueGet(udpTxQueueHandle, &item, NULL, osWaitForever)==osOK){
+
     	item_debug =item;
+    	if(item.header.header.data_ID==2){
     	pingRespond(item.payload.from_uint8[0],item.payload.from_uint8[1],item.payload.from_uint8[2],item.payload.from_uint8[3], item.header.header.src);
+    	}
+    	else{
+    		submodule_Send_subscriber((uint8_t)item.header.header.src,(uint16_t)item.header.header.data_ID, (uint16_t)item.header.header.length, (uint8_t)item.header.header.type, &item.payload);
+    	}
+
     }
   }
   /* USER CODE END 5 */

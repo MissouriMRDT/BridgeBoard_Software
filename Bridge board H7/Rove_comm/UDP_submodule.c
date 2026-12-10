@@ -235,9 +235,11 @@ void submodule_remove_subscriber(const ip_addr_t *addr, RC_submodule_h *submodul
 
 }
 
-void submodule_Send_subscriber(uint8_t CAN_ID, uint16_t data_id, uint16_t data_length, uint8_t data_size,uint8_t data_type, const void *data){
+void submodule_Send_subscriber(uint8_t CAN_ID, uint16_t data_id, uint16_t data_length,uint8_t data_type, CAN_payload_h *data){
 
+	uint8_t data_size = RC_DataID_converter(data_type);
 	size_t pack_bytes =sizeof(RC_header_t)+(data_length*data_size);
+
 		//creation of the buffer being sent
 	LOCK_TCPIP_CORE(); // TODO check for TCPthread
 	struct pbuf *p = pbuf_alloc(PBUF_TRANSPORT, (uint16_t)pack_bytes, PBUF_RAM);
@@ -256,25 +258,25 @@ void submodule_Send_subscriber(uint8_t CAN_ID, uint16_t data_id, uint16_t data_l
 		switch(data_size){
 		case 1:
 
-			memcpy((uint8_t *)p->payload + sizeof(RC_header_t), data, data_length);
+			memcpy((uint8_t *)p->payload + sizeof(RC_header_t), data->from_uint8, data_length);
 			break;
 		case 2:{
 			uint16_t val[data_length];
-			memcpy(val, data, sizeof(uint16_t)*data_length);
+			memcpy(val, data->from_uint16, sizeof(uint16_t)*data_length);
 			for(uint16_t i=0; i<data_length; i++){
 				val[i] = htons(val[i]);}
 			memcpy((uint8_t *)p->payload + sizeof(RC_header_t), val, data_size*data_length);
 			break;}
 		case 4:{
 			uint32_t val[data_length];
-			memcpy(val, data, sizeof(uint32_t)*data_length);
+			memcpy(val, data->from_uint32, sizeof(uint32_t)*data_length);
 			for(uint16_t i=0; i<data_length; i++){
 				val[i]=htonl(val[i]);}
 			memcpy((uint8_t *)p->payload + sizeof(RC_header_t), val, data_size*data_length);
 			break;}
 		case 8:{
 			uint64_t val[data_length];
-			memcpy(val, data, sizeof(uint64_t)*data_length);
+			memcpy(val, data->from_uint64, sizeof(uint64_t)*data_length);
 			for(uint16_t i=0; i<data_length; i++){
 				val[i]=htonxl(val[i]);}
 			memcpy((uint8_t *)p->payload + sizeof(RC_header_t), val, data_size*data_length);
@@ -286,7 +288,7 @@ void submodule_Send_subscriber(uint8_t CAN_ID, uint16_t data_id, uint16_t data_l
 
 		for (int i =0; i<maxSubscriber; i++){
 			if(!ip_addr_isany(&UDP_Submodules[slot].subscribers[i])){
-				udp_sendto(UDP_Submodules[slot].upcb, p, &UDP_Submodules[slot].subscribers[i], RC_Port);
+				udp_sendto_if(UDP_Submodules[slot].upcb, p, &UDP_Submodules[slot].subscribers[i], RC_Port, &UDP_submodule_netifs[slot]);
 		}}
 		pbuf_free(p);
 		UNLOCK_TCPIP_CORE();
